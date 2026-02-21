@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saif — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #e84d2b;
+    --accent2: #f0c744;
+    --grey: #888;
+    --mid: #1f1f1f;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(232,77,43,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.12s ease;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    z-index: 500;
+    mix-blend-mode: difference;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 40px; }
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(232,77,43,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(240,199,68,0.07) 0%, transparent 50%);
+  }
+  .hero-counter {
+    position: absolute;
+    top: 50%;
+    right: 60px;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22vw;
+    line-height: 1;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -10px;
+    user-select: none;
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 13vw, 14rem);
+    line-height: 0.88;
+    letter-spacing: -2px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s forwards;
+  }
+  .hero-title span { color: var(--accent); }
+  .hero-title em {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--accent2);
+  }
+  .hero-sub {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .hero-desc {
+    max-width: 360px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.6);
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--accent);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    transition: all 0.3s;
+    white-space: nowrap;
+  }
+  .hero-cta:hover { background: var(--accent2); color: var(--black); }
+  .hero-cta .arrow { font-size: 1.2rem; transition: transform 0.3s; }
+  .hero-cta:hover .arrow { transform: translate(4px, -4px); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollAnim 2s 1.5s infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    padding: 20px 0;
+    background: var(--mid);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 18s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: rgba(245,240,232,0.3);
+    white-space: nowrap;
+  }
+  .marquee-dot { color: var(--accent); font-size: 1.4rem; }
+
+ /* WORK */
+#work {
+  padding: 140px 60px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 1;
+  margin-bottom: 80px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--mid);
+  cursor: none;
+}
+
+.project-card.tall { 
+  aspect-ratio: 3/4; 
+}
+
+.project-card:nth-child(1) { 
+  grid-row: span 2; 
+  aspect-ratio: unset; 
+}
+
+/* UPDATED FOR AUTO IMAGE ADJUST */
+.project-bg {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s ease;
+
+  /* Image Auto Adjust */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* If using <img> inside .project-bg */
+.project-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.p1 { background: linear-gradient(135deg, #1a0a30, #e84d2b 80%); }
+.p2 { background: linear-gradient(135deg, #0f1f0f, #4ecb71); }
+.p3 { background: linear-gradient(135deg, #1a1500, #f0c744); }
+.p4 { background: linear-gradient(225deg, #0a1520, #2d8fc7); }
+
+.project-card:hover .project-bg { 
+  transform: scale(1.06); 
+}
+
+.project-pattern {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18vw;
+  color: rgba(255,255,255,0.05);
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-info {
+  position: absolute;
+  bottom: 0; 
+  left: 0; 
+  right: 0;
+  padding: 40px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 100%);
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.project-card:hover .project-info { 
+  opacity: 1; 
+  transform: translateY(0); 
+}
+
+.project-num {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.project-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.project-type {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.project-always-label {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.4);
+  padding: 6px 12px;
+  backdrop-filter: blur(4px);
+}
+
+ /* ABOUT */
+#about {
+  padding: 140px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 120px;
+  align-items: center;
+  background: var(--cream);
+  color: var(--black);
+}
+
+#about .section-label { 
+  color: var(--accent); 
+}
+
+#about .section-title { 
+  color: var(--black); 
+}
+
+.about-text {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(10,10,10,0.7);
+  margin-bottom: 40px;
+}
+
+.about-visual {
+  position: relative;
+  width: 100%;
+}
+
+.about-frame {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #1a0a30, #e84d2b);
+  position: relative;
+  overflow: hidden;
+}
+
+/* IMAGE AUTO ADJUST */
+.about-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Image crop ho kar perfect fit hogi */
+  object-position: center;
+  display: block;
+}
+
+/* NOVA overlay */
+.about-frame::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 8rem;
+  color: rgba(255,255,255,0.1);
+  letter-spacing: 10px;
+  pointer-events: none;
+}
+
+.about-frame-deco {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 100px;
+  height: 100px;
+  border: 2px solid var(--accent2);
+  background: var(--accent2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: var(--black);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.stats-row {
+  display: flex;
+  gap: 50px;
+  margin-top: 50px;
+  flex-wrap: wrap; /* Responsive improvement */
+}
+
+.stat { 
+  border-left: 2px solid var(--accent); 
+  padding-left: 20px; 
+}
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--black);
+  line-height: 1;
+}
+
+.stat-label { 
+  font-size: 0.72rem; 
+  letter-spacing: 2px; 
+  text-transform: uppercase; 
+  color: rgba(10,10,10,0.5); 
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  #about {
+    grid-template-columns: 1fr;
+    gap: 60px;
+    padding: 100px 40px;
+  }
+}
+
+@media (max-width: 576px) {
+  #about {
+    padding: 80px 20px;
+  }
+}
+  /* SKILLS */
+  #skills {
+    padding: 140px 60px;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 80px;
+  }
+  .skill-card {
+    background: var(--mid);
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.4s;
+  }
+  .skill-card:hover::before { width: 100%; }
+  .skill-card:hover { background: #2a2a2a; }
+  .skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 24px;
+  }
+  .skill-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+  }
+  .skill-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+  .skill-tags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .skill-tag {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 10px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    padding: 140px 60px;
+    background: var(--mid);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 80px;
+  }
+  .testimonial-card {
+    background: var(--black);
+    padding: 50px;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'DM Serif Display', serif;
+    font-size: 8rem;
+    color: var(--accent);
+    opacity: 0.2;
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.75;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    color: rgba(245,240,232,0.85);
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .author-avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--black);
+  }
+  .author-info .name { font-weight: 500; font-size: 0.9rem; }
+  .author-info .role { font-size: 0.72rem; color: var(--grey); letter-spacing: 1px; margin-top: 2px; }
+
+  /* PROCESS */
+  #process {
+    padding: 140px 60px;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 80px;
+  }
+  .step {
+    background: var(--mid);
+    padding: 50px 35px;
+    position: relative;
+    overflow: hidden;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.05);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    line-height: 1;
+  }
+  .step-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    margin-top: 20px;
+  }
+  .step-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+  .step-icon { font-size: 1.8rem; }
+
+  /* CONTACT */
+  #contact {
+    padding: 140px 60px;
+    background: var(--accent);
+    color: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  #contact::before {
+    content: 'HELLO';
+    position: absolute;
+    right: -40px;
+    bottom: -60px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22vw;
+    color: rgba(0,0,0,0.07);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .contact-inner {
+    max-width: 800px;
+  }
+  #contact .section-label { color: rgba(10,10,10,0.5); }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 9rem);
+    line-height: 0.9;
+    margin-bottom: 50px;
+    letter-spacing: -2px;
+  }
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .form-group {
+    background: rgba(0,0,0,0.08);
+    padding: 0;
+    position: relative;
+  }
+  .form-group.full { grid-column: span 2; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    padding: 28px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--black);
+    font-weight: 300;
+    resize: none;
+  }
+  .form-group textarea { min-height: 140px; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(10,10,10,0.4); }
+  .form-group::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--black);
+    transition: width 0.3s;
+  }
+  .form-group:focus-within::after { width: 100%; }
+
+  .submit-btn {
+    grid-column: span 2;
+    background: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .submit-btn:hover { background: #222; letter-spacing: 5px; }
+
+  .contact-socials {
+    display: flex;
+    gap: 30px;
+    margin-top: 60px;
+  }
+  .social-link {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(10,10,10,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .social-link:hover { color: var(--black); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer .logo { font-size: 1.3rem; }
+  .footer-copy {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: var(--grey);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollAnim {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.3; transform: scaleY(0.5); }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Saif</a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-counter">07</div>
+  <div class="hero-tag">Graphic Designer & Brand Strategist</div>
+  <h1 class="hero-title">
+    VISUAL<br>
+    <em>Stories</em><br>
+    <span>MATTER</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-desc">I craft bold identities, provocative visuals, and brand experiences that refuse to be ignored. Based in New York — working globally.</p>
+    <a href="#work" class="hero-cta">View My Work <span class="arrow">↗</span></a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item">Brand Identity <span class="marquee-dot">✦</span> Print Design <span class="marquee-dot">✦</span> Art Direction <span class="marquee-dot">✦</span> Motion Graphics <span class="marquee-dot">✦</span> Packaging <span class="marquee-dot">✦</span> Typography <span class="marquee-dot">✦</span> Visual Systems <span class="marquee-dot">✦</span> Brand Identity <span class="marquee-dot">✦</span> Print Design <span class="marquee-dot">✦</span> Art Direction <span class="marquee-dot">✦</span> Motion Graphics <span class="marquee-dot">✦</span> Packaging <span class="marquee-dot">✦</span> Typography <span class="marquee-dot">✦</span> Visual Systems <span class="marquee-dot">✦</span></div>
+    <div class="marquee-item">Brand Identity <span class="marquee-dot">✦</span> Print Design <span class="marquee-dot">✦</span> Art Direction <span class="marquee-dot">✦</span> Motion Graphics <span class="marquee-dot">✦</span> Packaging <span class="marquee-dot">✦</span> Typography <span class="marquee-dot">✦</span> Visual Systems <span class="marquee-dot">✦</span> Brand Identity <span class="marquee-dot">✦</span> Print Design <span class="marquee-dot">✦</span> Art Direction <span class="marquee-dot">✦</span> Motion Graphics <span class="marquee-dot">✦</span> Packaging <span class="marquee-dot">✦</span> Typography <span class="marquee-dot">✦</span> Visual Systems <span class="marquee-dot">✦</span></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label reveal">Selected Projects</div>
+  <h2 class="section-title reveal">FEATURED<br><em style="font-family:'DM Serif Display',serif;font-style:italic;">Work</em></h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-bg p1"><img src="BRANDING@4x-100.jpg" alt=""></div>
+      <div class="project-pattern"></div>
+      <span class="project-always-label">01 — Branding</span>
+      <div class="project-info">
+        <div class="project-num">01 / 04</div>
+        <div class="project-name">WS SPARK<br>Brand Identity</div>
+        <div class="project-type">Brand Design · Visual Identity</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-bg p2"><img src="art@4x-100.jpg" alt=""></div>
+      <div class="project-pattern"></div>
+      <span class="project-always-label">02 — Editorial</span>
+      <div class="project-info">
+        <div class="project-num">02 / 04</div>
+        <div class="project-name">OIL<br>PAINTING</div>
+        <div class="project-type">Editorial · Art Direction</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-bg p3"><img src="PAKING DESIGN @4x-100.jpg" alt=""></div>
+      <div class="project-pattern">◈</div>
+      <span class="project-always-label">03 — Packaging</span>
+      <div class="project-info">
+        <div class="project-num">03 / 04</div>
+        <div class="project-name">ZINC<br>RICEX</div>
+        <div class="project-type">Packaging · Brand Strategy</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-bg p4"><img src="event design @4x-100.jpg" alt=""></div>
+      <div class="project-pattern">☍</div>
+      <span class="project-always-label">04 — Event Design</span>
+      <div class="project-info">
+        <div class="project-num">04 / 04</div>
+        <div class="project-name">Event<br>Identity</div>
+        <div class="project-type">Event  · Digital Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="section-label reveal">About Me</div>
+    <h2 class="section-title reveal">SEVEN YEARS<br><em style="font-family:'DM Serif Display',serif;font-style:italic;color:#e84d2b;">of bold</em></h2>
+    <p class="about-text reveal">I'm Saif — a graphic designer obsessed with the intersection of emotion and aesthetics. My work lives in the space between what is expected and what leaves people breathless.</p>
+    <p class="about-text reveal">From scrappy startups to legacy brands, I've built visual identities that endure. I believe great design is equal parts strategy and soul.</p>
+    <div class="stats-row">
+      <div class="stat reveal reveal-delay-1">
+        <div class="stat-num">87+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div class="stat reveal reveal-delay-2">
+        <div class="stat-num">34</div>
+        <div class="stat-label">Clients Worldwide</div>
+      </div>
+      <div class="stat reveal reveal-delay-3">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Design Awards</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-frame"><img src="dp image@3x.jpg" alt=""></div>
+    <div class="about-frame-deco">BASED<br>NYC</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">Expertise</div>
+  <h2 class="section-title reveal">WHAT I<br><em style="font-family:'DM Serif Display',serif;font-style:italic;color:#e84d2b;">Bring</em></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⬡</div>
+      <div class="skill-name">Brand Identity</div>
+      <p class="skill-desc">Complete brand systems from strategy to execution. Logos, color palettes, typography, guidelines, and everything in between.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Strategy</span>
+        <span class="skill-tag">Logo Design</span>
+        <span class="skill-tag">Guidelines</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">◱</div>
+      <div class="skill-name">Print & Editorial</div>
+      <p class="skill-desc">Books, magazines, posters, and large-format print that command attention and respect the craft of physical design.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Layout</span>
+        <span class="skill-tag">Typography</span>
+        <span class="skill-tag">Print</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">◎</div>
+      <div class="skill-name">Art Direction</div>
+      <p class="skill-desc">Creative leadership for campaigns, shoots, and visual projects. Translating concepts into cohesive visual narratives.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Campaigns</span>
+        <span class="skill-tag">Creative Dir.</span>
+        <span class="skill-tag">Concepting</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon">⬤</div>
+      <div class="skill-name">Packaging Design</div>
+      <p class="skill-desc">Packaging that becomes a product's first and most powerful form of communication. Structural, tactile, memorable.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">CPG</span>
+        <span class="skill-tag">Structural</span>
+        <span class="skill-tag">Retail</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon">◫</div>
+      <div class="skill-name">Motion Graphics</div>
+      <p class="skill-desc">Bringing static identities to life through motion, animation, and dynamic visual storytelling for digital platforms.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">Animation</span>
+        <span class="skill-tag">After Effects</span>
+        <span class="skill-tag">Brand Mtn</span>
+      </div>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <div class="skill-icon">◆</div>
+      <div class="skill-name">Digital Design</div>
+      <p class="skill-desc">UI, social, and digital campaign assets that translate brand DNA to screens and pixels without losing personality.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">UI/UX</span>
+        <span class="skill-tag">Social</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How I Work</div>
+  <h2 class="section-title reveal">THE<br><em style="font-family:'DM Serif Display',serif;font-style:italic;color:#e84d2b;">Process</em></h2>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-icon">◎</div>
+      <div class="step-num">01</div>
+      <div class="step-title">Discover</div>
+      <p class="step-desc">Deep immersion in your world — your audience, competitors, aspirations, and the story only you can tell.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-icon">⬡</div>
+      <div class="step-num">02</div>
+      <div class="step-title">Define</div>
+      <p class="step-desc">Strategic clarity before pixels. Positioning, tone, visual territories — a creative brief that becomes our north star.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-icon">◱</div>
+      <div class="step-num">03</div>
+      <div class="step-title">Design</div>
+      <p class="step-desc">Rapid concepts, rigorous refinement. We explore broadly then narrow boldly, iterating until everything clicks.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-icon">◆</div>
+      <div class="step-num">04</div>
+      <div class="step-title">Deliver</div>
+      <p class="step-desc">Clean files, clear guidelines, and the confidence to launch. Plus support as you bring it all to life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">Client Love</div>
+  <h2 class="section-title reveal">WHAT THEY<br><em style="font-family:'DM Serif Display',serif;font-style:italic;color:#e84d2b;">Say</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Saif transformed a vague idea into one of the most distinctive brands in our category. The work didn't just look beautiful — it changed how we think about ourselves.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#f0c744;">MK</div>
+        <div class="author-info">
+          <div class="name">Marcus Kim</div>
+          <div class="role">CEO · APEX Studios</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <p class="testimonial-text">The packaging saif designed became the product's best marketing tool. Retailers noticed. Customers photographed it. It lived on its own.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#4ecb71;">SL</div>
+        <div class="author-info">
+          <div class="name">Sarah Lin</div>
+          <div class="role">Founder · LUMÉ Cosmetics</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">We've worked with many designers, but Saif brings something rare — she asks the uncomfortable questions that lead to the honest answers that lead to the real work.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#e84d2b;">JP</div>
+        <div class="author-info">
+          <div class="name">James Park</div>
+          <div class="role">Creative Director · Verdant Media</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <p class="testimonial-text">Exceptional taste, impeccable craft, and the rare ability to know when something is done. Nova's work ages well — our identity still feels fresh three years on.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background:#2d8fc7;">AR</div>
+        <div class="author-info">
+          <div class="name">Alicia Ruiz</div>
+          <div class="role">CMO · Pulse Network</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="contact-title">LET'S<br>CREATE<br>TOGETHER</h2>
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-group">
+        <input type="text" placeholder="Your Name" />
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Email Address" />
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Project Type" />
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Budget Range" />
+      </div>
+      <div class="form-group full">
+        <textarea placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="submit-btn" type="submit">Send Message →</button>
+    </form>
+    <div class="contact-socials">
+     <a href="https://web.facebook.com/safedesigner/" 
+     class="social-link" 
+     target="_blank" 
+     rel="noopener noreferrer">
+     Facebook
+  </a>
+
+  <a href="https://www.gmail.com/masterhub.help@gmail.com" 
+     class="social-link" 
+     target="_blank" 
+     rel="noopener noreferrer">
+     GMail 
+  </a>
+
+  <a href="https://www.linkedin.com/in/safedesigner/" 
+     class="social-link" 
+     target="_blank" 
+     rel="noopener noreferrer">
+     LinkedIn
+  </a>
+
+  <a href="https://wa.link/hqdrx3" 
+     class="social-link" 
+     target="_blank" 
+     rel="noopener noreferrer">
+     WhatsApp
+  </a>
+
+</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">SAIF</a>
+  <div class="footer-copy">© 2026 SAIF. All rights reserved.</div>
+  <div class="footer-copy">Designed with intention.</div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .project-card, .skill-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '24px';
+      cursor.style.height = '24px';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
