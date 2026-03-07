@@ -787,6 +787,202 @@
 </style>
 </head>
 <body>
+ /* ===============================
+RESPONSIVE DESIGN
+===============================*/
+
+/* Large Tablets */
+@media (max-width: 1200px){
+
+  nav{
+    padding:24px 40px;
+  }
+
+  #hero{
+    padding:0 40px 60px;
+  }
+
+  #work,
+  #skills,
+  #process,
+  #testimonials,
+  #contact{
+    padding:100px 40px;
+  }
+
+  .projects-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .skills-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .process-steps{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .testimonials-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+
+
+/* Tablets */
+@media (max-width: 900px){
+
+  nav{
+    padding:20px 30px;
+  }
+
+  .nav-links{
+    gap:20px;
+  }
+
+  #hero{
+    padding:0 30px 60px;
+  }
+
+  .hero-title{
+    font-size:clamp(3.5rem,12vw,9rem);
+  }
+
+  .hero-sub{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:30px;
+  }
+
+  .hero-desc{
+    max-width:100%;
+  }
+
+  .hero-counter{
+    font-size:30vw;
+    right:30px;
+  }
+
+  #work,
+  #skills,
+  #process,
+  #testimonials,
+  #contact{
+    padding:90px 30px;
+  }
+
+  .section-title{
+    font-size:clamp(2.5rem,7vw,4rem);
+  }
+
+  .projects-grid{
+    grid-template-columns:1fr;
+  }
+
+  .project-card:nth-child(1){
+    grid-row:auto;
+  }
+
+  .skills-grid{
+    grid-template-columns:1fr;
+  }
+
+  .process-steps{
+    grid-template-columns:1fr;
+  }
+
+}
+
+
+/* Mobile */
+@media (max-width: 600px){
+
+  nav{
+    padding:18px 20px;
+  }
+
+  .logo{
+    font-size:1.4rem;
+  }
+
+  .nav-links{
+    gap:14px;
+  }
+
+  .nav-links a{
+    font-size:0.65rem;
+  }
+
+  #hero{
+    padding:0 20px 50px;
+  }
+
+  .hero-title{
+    font-size:clamp(3rem,14vw,6rem);
+  }
+
+  .hero-counter{
+    font-size:40vw;
+    right:20px;
+  }
+
+  .hero-desc{
+    font-size:0.9rem;
+  }
+
+  .hero-cta{
+    padding:16px 24px;
+    font-size:0.7rem;
+  }
+
+  #work,
+  #skills,
+  #process,
+  #testimonials,
+  #contact{
+    padding:70px 20px;
+  }
+
+  .section-title{
+    font-size:clamp(2rem,8vw,3rem);
+  }
+
+  .project-info{
+    padding:24px;
+  }
+
+  .skill-card{
+    padding:35px 25px;
+  }
+
+  .testimonial-card{
+    padding:35px 25px;
+  }
+
+  .step{
+    padding:35px 25px;
+  }
+
+  .contact-form{
+    grid-template-columns:1fr;
+  }
+
+  .form-group.full{
+    grid-column:auto;
+  }
+
+  .submit-btn{
+    grid-column:auto;
+  }
+
+  footer{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+    padding:30px 20px;
+  }
+
+}
 
 <!-- CURSOR -->
 <div class="cursor" id="cursor"></div>
